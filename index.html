@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <title>Intro section with dropdown navigation</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="font-epilogue,sans-serif bg-[var(--Gray50)] max-w-full sm:max-w-[1440px]"
+  >
+    <div
+      id="overlay"
+      class="fixed inset-0 bg-black/50 hidden z-40 sm:hidden"
+    ></div>
+    <!-- ---sidebar -->
+    <div
+      id="sidebar"
+      class="fixed top-0 right-0 h-screen w-[300px] p-6 translate-x-full transition-transform duration-300 z-50 sm:hidden bg-[var(--white)]"
+    >
+      <div class="flex justify-end mb-6">
+        <button id="closeSidebarBtn">
+          <img
+            src="images/icon-close-menu.svg"
+            alt="close menu"
+            class="w-[20px] cursor-pointer"
+          />
+        </button>
+      </div>
+      <ul class="flex gap-[20px] flex-col">
+        <li class="relative">
+          <button
+            id="sidebarFeatureBtn"
+            class="flex items-center gap-2 text-[var(--Gray500)] font-normal"
+          >
+            Features
+            <img
+              id="sidebarFeatureIcon"
+              src="images/icon-arrow-down.svg"
+              alt="dropdown-icon"
+              class="cursor-pointer"
+            />
+          </button>
+          <div
+            id="sidebarFeatureMenu"
+            class="hidden mt-4 ml-4 flex  flex-col gap-[10px]"
+          >
+            <div class="flex items-center gap-2">
+              <img src="images/icon-todo.svg" alt="todo-image" />
+              <span class="text-[var(--Gray500)] text-[14px]">Todo List</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <img src="images/icon-calendar.svg" alt="calender-image" />
+              <span class="text-[var(--Gray500)] text-[14px]">Calendar</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <img src="images/icon-reminders.svg" alt="reminder-image" />
+              <span class="text-[var(--Gray500)] text-[14px]">Reminders</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <img src="images/icon-planning.svg" alt="planning-image" />
+              <span class="text-[var(--Gray500)] text-[14px]">Planning</span>
+            </div>
+          </div>
+        </li>
+        <li class="relative">
+          <button
+            id="sidebarCompanyBtn"
+            class="flex items-center gap-2 text-[var(--Gray500)] font-normal"
+          >
+            Company
+            <img
+              id="sidebarCompanyIcon"
+              src="images/icon-arrow-down.svg"
+              alt="dropdown-icon"
+              class="cursor-pointer"
+            />
+          </button>
+          <div
+            id="sidebarCompanyMenu"
+            class="hidden mt-4 ml-4 flex flex-col gap-[10px]"
+          >
+            <div>
+              <span class="text-[14px] text-[var(--Gray500)]">History</span>
+            </div>
+            <div>
+              <span class="text-[14px] text-[var(--Gray500)] whitespace-nowrap"
+                >Our Team</span
+              >
+            </div>
+            <div>
+              <span class="text-[14px] text-[var(--Gray500)]">Blog</span>
+            </div>
+          </div>
+        </li>
+        <li
+          class="text-[14px] text-[var(--Gray500)] font-normal hover:text-[var(--Gray950)] duration-300"
+        >
+          <a href="">Careers</a>
+        </li>
+        <li
+          class="text-[14px] text-[var(--Gray500)] font-normal hover:text-[var(--Gray950)] duration-300"
+        >
+          <a href="">About</a>
+        </li>
+        <div class="flex gap-[20px] items-center flex-col">
+          <div>
+            <button
+              class="text-[14px] text-[var(--Gray500)] font-normal cursor-pointer hover:text-[var(--Gray950)]"
+            >
+              Login
+            </button>
+          </div>
+          <div>
+            <button
+              class="text-[14px] text-[var(--Gray500)] border-1 border-[var(--Gray500)] px-[15px] py-[5px] rounded-[10px] hover:border-2 border-[var(--Gray950)] cursor-pointer w-[200px]"
+            >
+              Register
+            </button>
+          </div>
+        </div>
+      </ul>
+    </div>
+    <header>
+      <div class="flex justify-between px-[40px] py-[20px] items-center">
+        <div class="flex gap-[60px]">
+          <div>
+            <img
+              src="images/logo.svg"
+              alt="header-logo"
+              class="w-[60px] block my-[5px]"
+            />
+          </div>
+          <ul class="flex gap-[40px] sm:flex hidden">
+            <li class="relative items-center">
+              <button
+                id="featureBtn"
+                class="flex items-center gap-2 text-[var(--Gray500)] font-normal">
+                Features
+                <img
+                  id="featureIcon"
+                  src="images/icon-arrow-down.svg"
+                  alt="dropdown-icon"
+                  class="cursor-pointer"
+                />
+              </button>
+              <div
+                id="featureMenu"
+                class="bg-[var(--white)] py-[20px] px-[40px] flex flex-col gap-[10px] rounded-[15px] shadow-sm hidden absolute top-[40px] left-[-80px] sm:w-40">
+                <div class="flex items-center gap-2">
+                  <img src="images/icon-todo.svg" alt="todo-image" />
+                  <span class="text-[var(--Gray500)] text-[14px]"
+                    >Todo List</span
+                  >
+                </div>
+                <div class="flex items-center gap-2">
+                  <img src="images/icon-calendar.svg" alt="calender-image" />
+                  <span class="text-[var(--Gray500)] text-[14px]"
+                    >Calendar</span
+                  >
+                </div>
+                <div class="flex items-center gap-2">
+                  <img src="images/icon-reminders.svg" alt="reminder-image" />
+                  <span class="text-[var(--Gray500)] text-[14px]"
+                    >Reminders</span
+                  >
+                </div>
+                <div class="flex items-center gap-2">
+                  <img src="images/icon-planning.svg" alt="planning-image" />
+                  <span class="text-[var(--Gray500)] text-[14px]"
+                    >Planning</span
+                  >
+                </div>
+              </div>
+            </li>
+            <li class="relative">
+              <button
+                id="companyBtn"
+                class="flex items-center gap-2 text-[var(--Gray500)] font-normal"
+              >
+                Company
+                <img
+                  id="companyIcon"
+                  src="images/icon-arrow-down.svg"
+                  alt="dropdown-icon"
+                  class="cursor-pointer"
+                />
+              </button>
+              <div
+                id="companyMenu"
+                class="bg-[var(--white)] py-[10px] px-[30px] flex flex-col gap-[10px] rounded-[15px] shadow-sm hidden absolute top-[40px] left-[0] w-33 hidden cursor-pointer"
+              >
+                <div>
+                  <span class="text-[14px] text-[var(--Gray500)]">History</span>
+                </div>
+                <div>
+                  <span
+                    class="text-[14px] text-[var(--Gray500)] whitespace-nowrap"
+                    >Our Team</span
+                  >
+                </div>
+                <div>
+                  <span class="text-[14px] text-[var(--Gray500)]">Blog</span>
+                </div>
+              </div>
+            </li>
+            <li
+              class="text-[14px] text-[var(--Gray500)] font-normal hover:text-[var(--Gray950)] duration-300"
+            >
+              <a href="">Careers</a>
+            </li>
+            <li
+              class="text-[14px] text-[var(--Gray500)] font-normal hover:text-[var(--Gray950)] duration-300"
+            >
+              <a href="">About</a>
+            </li>
+          </ul>
+        </div>
+        <div class="flex gap-[20px] items-center sm:flex hidden">
+          <div>
+            <button
+              class="text-[14px] text-[var(--Gray500)] font-normal cursor-pointer hover:text-[var(--Gray950)]"
+            >
+              Login
+            </button>
+          </div>
+          <div>
+            <button
+              class="text-[14px] text-[var(--Gray500)] border-1 border-[var(--Gray500)] px-[15px] py-[5px] rounded-[10px] hover:border-2 border-[var(--Gray950)] cursor-pointer"
+            >
+              Register
+            </button>
+          </div>
+        </div>
+        <div id="menuBtn" class="sm:hidden">
+          <img src="images/icon-menu.svg" class="cursor-pointer" />
+        </div>
+      </div>
+    </header>
+
+    <div class="mx-auto w-full sm:w-[960px]">
+      <div
+        class="flex flex-col-reverse sm:flex-row gap-[40px] sm:gap-[200px] my-[40px]"
+      >
+        <div
+          class="flex flex-col gap-[30px] sm:py-[100px] text-center sm:text-left mx-auto max-w-[400px]"
+        >
+          <h1
+            class="text-[35px] sm:text-[55px] leading-none font-bold sm:hidden"
+          >
+            Make remote work
+          </h1>
+          <h1
+            class="text-[35px] sm:text-[55px] leading-none font-bold hidden sm:block"
+          >
+            Make <br />
+            remote work
+          </h1>
+          <p class="text-[var(--Gray500)] font-normal">
+            Get your team in sync, no matter your location. Streamline
+            processes, create team rituals, and watch productivity soar
+          </p>
+
+          <p>
+            <button
+              class="bg-[var(--Gray950)] text-[var(--white)] py-[8px] px-[30px] rounded-[10px] font-bold text-[14px]"
+            >
+              Learn more
+            </button>
+          </p>
+
+          <div
+            class="flex gap-[30px] py-[100px] items-center text-center mx-auto"
+          >
+            <img src="images/client-databiz.svg" alt="" class="w-[70px]" />
+            <img src="images/client-audiophile.svg" alt="" class="w-[50px]" />
+            <img src="images/client-meet.svg" alt="" class="w-[60px]" />
+            <img src="images/client-maker.svg" alt="" class="w-[60px]" />
+          </div>
+        </div>
+        <div>
+          <img src="images/image-hero-desktop.png" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
